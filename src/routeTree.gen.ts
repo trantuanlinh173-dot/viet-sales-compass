@@ -10,33 +10,115 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BaoCaoRouteImport } from './routes/bao-cao'
+import { Route as CoHoiRouteImport } from './routes/co-hoi'
+import { Route as HoatDongRouteImport } from './routes/hoat-dong'
+import { Route as KpiRouteImport } from './routes/kpi'
+import { Route as NhanVienRouteImport } from './routes/nhan-vien'
+import { Route as NhapLieuRouteImport } from './routes/nhap-lieu'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BaoCaoRoute = BaoCaoRouteImport.update({
+  id: '/bao-cao',
+  path: '/bao-cao',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CoHoiRoute = CoHoiRouteImport.update({
+  id: '/co-hoi',
+  path: '/co-hoi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HoatDongRoute = HoatDongRouteImport.update({
+  id: '/hoat-dong',
+  path: '/hoat-dong',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KpiRoute = KpiRouteImport.update({
+  id: '/kpi',
+  path: '/kpi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NhanVienRoute = NhanVienRouteImport.update({
+  id: '/nhan-vien',
+  path: '/nhan-vien',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NhapLieuRoute = NhapLieuRouteImport.update({
+  id: '/nhap-lieu',
+  path: '/nhap-lieu',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/bao-cao': typeof BaoCaoRoute
+  '/co-hoi': typeof CoHoiRoute
+  '/hoat-dong': typeof HoatDongRoute
+  '/kpi': typeof KpiRoute
+  '/nhan-vien': typeof NhanVienRoute
+  '/nhap-lieu': typeof NhapLieuRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/bao-cao': typeof BaoCaoRoute
+  '/co-hoi': typeof CoHoiRoute
+  '/hoat-dong': typeof HoatDongRoute
+  '/kpi': typeof KpiRoute
+  '/nhan-vien': typeof NhanVienRoute
+  '/nhap-lieu': typeof NhapLieuRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/bao-cao': typeof BaoCaoRoute
+  '/co-hoi': typeof CoHoiRoute
+  '/hoat-dong': typeof HoatDongRoute
+  '/kpi': typeof KpiRoute
+  '/nhan-vien': typeof NhanVienRoute
+  '/nhap-lieu': typeof NhapLieuRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/bao-cao'
+    | '/co-hoi'
+    | '/hoat-dong'
+    | '/kpi'
+    | '/nhan-vien'
+    | '/nhap-lieu'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/bao-cao'
+    | '/co-hoi'
+    | '/hoat-dong'
+    | '/kpi'
+    | '/nhan-vien'
+    | '/nhap-lieu'
+  id:
+    | '__root__'
+    | '/'
+    | '/bao-cao'
+    | '/co-hoi'
+    | '/hoat-dong'
+    | '/kpi'
+    | '/nhan-vien'
+    | '/nhap-lieu'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BaoCaoRoute: typeof BaoCaoRoute
+  CoHoiRoute: typeof CoHoiRoute
+  HoatDongRoute: typeof HoatDongRoute
+  KpiRoute: typeof KpiRoute
+  NhanVienRoute: typeof NhanVienRoute
+  NhapLieuRoute: typeof NhapLieuRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +130,59 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/bao-cao': {
+      id: '/bao-cao'
+      path: '/bao-cao'
+      fullPath: '/bao-cao'
+      preLoaderRoute: typeof BaoCaoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/co-hoi': {
+      id: '/co-hoi'
+      path: '/co-hoi'
+      fullPath: '/co-hoi'
+      preLoaderRoute: typeof CoHoiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hoat-dong': {
+      id: '/hoat-dong'
+      path: '/hoat-dong'
+      fullPath: '/hoat-dong'
+      preLoaderRoute: typeof HoatDongRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kpi': {
+      id: '/kpi'
+      path: '/kpi'
+      fullPath: '/kpi'
+      preLoaderRoute: typeof KpiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nhan-vien': {
+      id: '/nhan-vien'
+      path: '/nhan-vien'
+      fullPath: '/nhan-vien'
+      preLoaderRoute: typeof NhanVienRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nhap-lieu': {
+      id: '/nhap-lieu'
+      path: '/nhap-lieu'
+      fullPath: '/nhap-lieu'
+      preLoaderRoute: typeof NhapLieuRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BaoCaoRoute: BaoCaoRoute,
+  CoHoiRoute: CoHoiRoute,
+  HoatDongRoute: HoatDongRoute,
+  KpiRoute: KpiRoute,
+  NhanVienRoute: NhanVienRoute,
+  NhapLieuRoute: NhapLieuRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

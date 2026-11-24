@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## SalesTrack architecture
+- Keep browser-safe sales calculations and demo fixtures in `src/features/salestrack/model.ts`, with state in its provider and presentation in focused views; this separates future data integration from frontend workflows.
+- The first-phase prototype uses session-only React state and no backend or browser persistence; demo changes reset on refresh and no production data is collected.
+- Use file routes for each module and shared shell/provider in the root; navigation preserves demo state without duplicating layouts.
+- Resolve pipeline reports to the latest employee snapshot at or before the selected date, never an accumulated date range; forecasts must remain separate from achieved sales.
