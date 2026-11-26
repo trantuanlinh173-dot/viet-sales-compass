@@ -4,12 +4,15 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
+import { Toaster } from "@/components/ui/sonner";
+import { AuthProvider } from "@/features/salestrack/auth";
 import { SalesProvider } from "@/features/salestrack/store";
 import { SalesShell } from "@/features/salestrack/shell";
 import appCss from "../styles.css?url";
@@ -128,15 +131,23 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (r) => r.location.pathname });
+  const isAuthRoute = pathname === "/auth" || pathname === "/reset-password";
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <SalesProvider><SalesShell><Outlet /></SalesShell></SalesProvider> breaks all child routes. */}
-      <SalesProvider>
-        <SalesShell>
+      <AuthProvider>
+        {isAuthRoute ? (
           <Outlet />
-        </SalesShell>
-      </SalesProvider>
+        ) : (
+          <SalesProvider>
+            <SalesShell>
+              <Outlet />
+            </SalesShell>
+          </SalesProvider>
+        )}
+        <Toaster />
+      </AuthProvider>
     </QueryClientProvider>
   );
 }

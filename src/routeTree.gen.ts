@@ -10,16 +10,23 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BaoCaoRouteImport } from './routes/bao-cao'
 import { Route as CoHoiRouteImport } from './routes/co-hoi'
 import { Route as HoatDongRouteImport } from './routes/hoat-dong'
 import { Route as KpiRouteImport } from './routes/kpi'
 import { Route as NhanVienRouteImport } from './routes/nhan-vien'
 import { Route as NhapLieuRouteImport } from './routes/nhap-lieu'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BaoCaoRoute = BaoCaoRouteImport.update({
@@ -52,73 +59,92 @@ const NhapLieuRoute = NhapLieuRouteImport.update({
   path: '/nhap-lieu',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/bao-cao': typeof BaoCaoRoute
   '/co-hoi': typeof CoHoiRoute
   '/hoat-dong': typeof HoatDongRoute
   '/kpi': typeof KpiRoute
   '/nhan-vien': typeof NhanVienRoute
   '/nhap-lieu': typeof NhapLieuRoute
+  '/reset-password': typeof ResetPasswordRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/bao-cao': typeof BaoCaoRoute
   '/co-hoi': typeof CoHoiRoute
   '/hoat-dong': typeof HoatDongRoute
   '/kpi': typeof KpiRoute
   '/nhan-vien': typeof NhanVienRoute
   '/nhap-lieu': typeof NhapLieuRoute
+  '/reset-password': typeof ResetPasswordRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/bao-cao': typeof BaoCaoRoute
   '/co-hoi': typeof CoHoiRoute
   '/hoat-dong': typeof HoatDongRoute
   '/kpi': typeof KpiRoute
   '/nhan-vien': typeof NhanVienRoute
   '/nhap-lieu': typeof NhapLieuRoute
+  '/reset-password': typeof ResetPasswordRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/auth'
     | '/bao-cao'
     | '/co-hoi'
     | '/hoat-dong'
     | '/kpi'
     | '/nhan-vien'
     | '/nhap-lieu'
+    | '/reset-password'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/auth'
     | '/bao-cao'
     | '/co-hoi'
     | '/hoat-dong'
     | '/kpi'
     | '/nhan-vien'
     | '/nhap-lieu'
+    | '/reset-password'
   id:
     | '__root__'
     | '/'
+    | '/auth'
     | '/bao-cao'
     | '/co-hoi'
     | '/hoat-dong'
     | '/kpi'
     | '/nhan-vien'
     | '/nhap-lieu'
+    | '/reset-password'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthRoute: typeof AuthRoute
   BaoCaoRoute: typeof BaoCaoRoute
   CoHoiRoute: typeof CoHoiRoute
   HoatDongRoute: typeof HoatDongRoute
   KpiRoute: typeof KpiRoute
   NhanVienRoute: typeof NhanVienRoute
   NhapLieuRoute: typeof NhapLieuRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -128,6 +154,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/bao-cao': {
@@ -172,17 +205,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NhapLieuRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthRoute: AuthRoute,
   BaoCaoRoute: BaoCaoRoute,
   CoHoiRoute: CoHoiRoute,
   HoatDongRoute: HoatDongRoute,
   KpiRoute: KpiRoute,
   NhanVienRoute: NhanVienRoute,
   NhapLieuRoute: NhapLieuRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

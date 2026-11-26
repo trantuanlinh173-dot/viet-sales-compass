@@ -14,9 +14,12 @@ import {
   Ellipsis,
   ShieldCheck,
   Bell,
+  LogIn,
+  LogOut,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useSales } from "./store";
+import { useAuth, roleLabel } from "./auth";
 import { Avatar } from "./common";
 const nav = [
   { to: "/" as const, label: "Tổng quan", icon: LayoutDashboard },
@@ -29,11 +32,20 @@ const nav = [
 ];
 export function SalesShell({ children }: { children: ReactNode }) {
   const s = useSales();
+  const auth = useAuth();
   const path = useRouterState({ select: (r) => r.location.pathname });
   const current = nav.find((n) => n.to === path);
   const [more, setMore] = useState(false);
   const [notifications, setNotifications] = useState(false);
   const user = s.employees.find((e) => e.id === (s.role === "manager" ? "e1" : s.identity));
+  const displayName = auth.isAuthenticated
+    ? (auth.profile?.full_name ?? auth.user?.email ?? "Tài khoản")
+    : (user?.name ?? "Nguyễn Minh Anh");
+  const displayRole = auth.isAuthenticated
+    ? roleLabel(auth.primaryRole)
+    : s.role === "manager"
+      ? "Quản lý nhóm"
+      : "Chuyên viên kinh doanh";
   return (
     <>
       <aside className="app-sidebar">
@@ -69,10 +81,8 @@ export function SalesShell({ children }: { children: ReactNode }) {
           <div className="flex items-center gap-3">
             {user && <Avatar employee={user} />}
             <div className="min-w-0">
-              <p className="text-[11px] font-medium truncate">{user?.name}</p>
-              <p className="text-[10px] text-sidebar-muted mt-1">
-                {s.role === "manager" ? "Quản lý nhóm" : "Chuyên viên kinh doanh"}
-              </p>
+              <p className="text-[11px] font-medium truncate">{displayName}</p>
+              <p className="text-[10px] text-sidebar-muted mt-1">{displayRole}</p>
             </div>
             <ChevronsUpDown size={14} className="ml-auto shrink-0 text-sidebar-muted" />
           </div>
@@ -125,6 +135,24 @@ export function SalesShell({ children }: { children: ReactNode }) {
               <option value="manager">Quản lý · giả lập</option>
               <option value="employee">Nhân viên · giả lập</option>
             </select>
+            {auth.isAuthenticated ? (
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => void auth.signOut()}
+                className="text-xs"
+              >
+                <LogOut size={14} />
+                <span className="desktop-only">Đăng xuất</span>
+              </Button>
+            ) : (
+              <Link to="/auth">
+                <Button variant="outline" size="sm" className="text-xs">
+                  <LogIn size={14} />
+                  <span>Đăng nhập</span>
+                </Button>
+              </Link>
+            )}
             {user && (
               <span className="desktop-only">
                 <Avatar employee={user} />
@@ -141,6 +169,12 @@ export function SalesShell({ children }: { children: ReactNode }) {
           </span>
         </div>
         <main className="workspace">
+          {auth.isAuthenticated && !auth.loading && !auth.isActive && (
+            <div role="alert" className="notice error mb-4 text-xs">
+              Tài khoản của bạn chưa được kích hoạt hoặc chưa có hồ sơ nhân viên. Vui lòng liên hệ
+              quản trị viên để cấp quyền truy cập.
+            </div>
+          )}
           {s.role === "employee" && (
             <div className="notice flex items-center justify-between gap-3">
               <span>Đang xem với vai trò nhân viên</span>
