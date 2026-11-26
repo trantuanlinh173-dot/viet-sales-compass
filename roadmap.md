@@ -8,7 +8,7 @@
 
 # Phase 2A — Dynamic Supabase Database & Auth
 - [x] 19-table schema, triggers, RLS, grants, and initial config seed
-- [ ] Harden function privileges (revoke audit_trigger_fn, keep SECURITY DEFINER helpers, enforce atomic pipeline_snapshots RPC)
+- [ ] Minimal security correction: revoke audit_trigger_fn execute, revoke INSERT/UPDATE/DELETE on pipeline_snapshots, verify SELECT and atomic RPC
 - [ ] Vietnamese authentication (/auth) and protected routes
 - [ ] Connect 6 modules to live Supabase tables
 - [ ] Vietnamese Admin Control Center (/quan-tri)
