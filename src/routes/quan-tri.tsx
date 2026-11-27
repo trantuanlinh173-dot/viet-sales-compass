@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ShieldCheck, Users, Sliders, CalendarLock, FileClock } from "lucide-react";
+import { ShieldCheck, Users, Sliders, CalendarClock, FileClock } from "lucide-react";
 import { useAuth } from "@/features/salestrack/auth";
 import { PageHeading, pageHead } from "@/features/salestrack/common";
 
@@ -30,7 +30,7 @@ function AdminFoundationPage() {
   const modules = [
     { icon: Users, title: "Phòng ban & Nhân sự", desc: "Quản lý phòng ban, hồ sơ nhân viên và phân quyền vai trò." },
     { icon: Sliders, title: "Chỉ tiêu động & Mẫu KPI", desc: "Cấu hình phiên bản chỉ tiêu, chế độ nhập liệu và trọng số KPI 100%." },
-    { icon: CalendarLock, title: "Kỳ báo cáo & Chỉ tiêu", desc: "Giao chỉ tiêu đa kỳ và khóa/mở khóa kỳ báo cáo tháng." },
+    { icon: CalendarClock, title: "Kỳ báo cáo & Chỉ tiêu", desc: "Giao chỉ tiêu đa kỳ và khóa/mở khóa kỳ báo cáo tháng." },
     { icon: FileClock, title: "Nhật ký kiểm toán", desc: "Tra cứu lịch sử thay đổi dữ liệu và cấu hình bất biến." },
   ];
 
