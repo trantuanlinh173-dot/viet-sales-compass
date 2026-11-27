@@ -1,5 +1,5 @@
-import { useState, type ReactNode } from "react";
-import { Link, useRouterState } from "@tanstack/react-router";
+import { useEffect, useState, type ReactNode } from "react";
+import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import {
   LayoutDashboard,
   SquarePen,
@@ -9,43 +9,78 @@ import {
   ChartNoAxesCombined,
   Users,
   ChevronRight,
-  ChevronsUpDown,
-  FlaskConical,
   Ellipsis,
   ShieldCheck,
   Bell,
-  LogIn,
   LogOut,
+  Settings,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useSales } from "./store";
-import { useAuth, roleLabel } from "./auth";
+import { useAuth, roleLabel, type AppRole } from "./auth";
 import { Avatar } from "./common";
-const nav = [
-  { to: "/" as const, label: "Tổng quan", icon: LayoutDashboard },
-  { to: "/nhap-lieu" as const, label: "Nhập liệu kinh doanh", icon: SquarePen },
-  { to: "/hoat-dong" as const, label: "Hoạt động bán hàng", icon: PhoneCall },
-  { to: "/co-hoi" as const, label: "Cơ hội kinh doanh", icon: GitBranch },
-  { to: "/kpi" as const, label: "Quản lý KPI", icon: Target },
-  { to: "/bao-cao" as const, label: "Báo cáo", icon: ChartNoAxesCombined },
-  { to: "/nhan-vien" as const, label: "Nhân viên", icon: Users },
+
+const navItems: Array<{
+  to: "/" | "/nhap-lieu" | "/hoat-dong" | "/co-hoi" | "/kpi" | "/bao-cao" | "/nhan-vien" | "/quan-tri";
+  label: string;
+  icon: typeof LayoutDashboard;
+  roles?: AppRole[];
+}> = [
+  { to: "/", label: "Tổng quan", icon: LayoutDashboard },
+  { to: "/nhap-lieu", label: "Nhập liệu kinh doanh", icon: SquarePen },
+  { to: "/hoat-dong", label: "Hoạt động bán hàng", icon: PhoneCall },
+  { to: "/co-hoi", label: "Cơ hội kinh doanh", icon: GitBranch },
+  { to: "/kpi", label: "Quản lý KPI", icon: Target },
+  { to: "/bao-cao", label: "Báo cáo", icon: ChartNoAxesCombined },
+  { to: "/nhan-vien", label: "Nhân viên", icon: Users, roles: ["manager", "admin"] },
+  { to: "/quan-tri", label: "Quản trị hệ thống", icon: Settings, roles: ["admin"] },
 ];
+
 export function SalesShell({ children }: { children: ReactNode }) {
   const s = useSales();
   const auth = useAuth();
+  const navigate = useNavigate();
   const path = useRouterState({ select: (r) => r.location.pathname });
-  const current = nav.find((n) => n.to === path);
   const [more, setMore] = useState(false);
   const [notifications, setNotifications] = useState(false);
-  const user = s.employees.find((e) => e.id === (s.role === "manager" ? "e1" : s.identity));
-  const displayName = auth.isAuthenticated
-    ? (auth.profile?.full_name ?? auth.user?.email ?? "Tài khoản")
-    : (user?.name ?? "Nguyễn Minh Anh");
-  const displayRole = auth.isAuthenticated
-    ? roleLabel(auth.primaryRole)
-    : s.role === "manager"
-      ? "Quản lý nhóm"
-      : "Chuyên viên kinh doanh";
+
+  useEffect(() => {
+    if (!auth.loading && !auth.isAuthenticated) {
+      void navigate({ to: "/auth", replace: true });
+    }
+  }, [auth.loading, auth.isAuthenticated, navigate]);
+
+  if (auth.loading || !auth.isAuthenticated) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center p-4">
+        <div className="text-center">
+          <p className="text-sm font-medium text-foreground">Đang xác thực phiên đăng nhập...</p>
+          <p className="text-xs text-muted-foreground mt-1">Vui lòng chờ trong giây lát.</p>
+        </div>
+      </div>
+    );
+  }
+
+  const nav = navItems.filter(
+    (item) => !item.roles || item.roles.some((r) => auth.hasRole(r)),
+  );
+  const current = navItems.find((n) => n.to === path);
+  const isForbidden = Boolean(
+    current?.roles && !current.roles.some((r) => auth.hasRole(r)),
+  );
+
+  const displayName = auth.profile?.full_name ?? auth.user?.email ?? "Tài khoản";
+  const displayDept = auth.profile?.department_name ?? "Chưa gán phòng ban";
+  const displayRole = roleLabel(auth.primaryRole);
+  const avatarEmployee = {
+    id: auth.profile?.id ?? "u",
+    name: displayName,
+    initials: auth.profile?.initials ?? displayName.slice(0, 2).toUpperCase(),
+    role: auth.primaryRole === "employee" ? ("employee" as const) : ("manager" as const),
+    active: auth.isActive,
+    color: auth.profile?.avatar_color ?? 1,
+  };
+
   return (
     <>
       <aside className="app-sidebar">
@@ -79,12 +114,12 @@ export function SalesShell({ children }: { children: ReactNode }) {
         </div>
         <div className="sidebar-footer">
           <div className="flex items-center gap-3">
-            {user && <Avatar employee={user} />}
+            <Avatar employee={avatarEmployee} />
             <div className="min-w-0">
               <p className="text-[11px] font-medium truncate">{displayName}</p>
-              <p className="text-[10px] text-sidebar-muted mt-1">{displayRole}</p>
+              <p className="text-[10px] text-sidebar-muted mt-0.5 truncate">{displayDept}</p>
+              <p className="text-[10px] text-sidebar-muted truncate">{displayRole}</p>
             </div>
-            <ChevronsUpDown size={14} className="ml-auto shrink-0 text-sidebar-muted" />
           </div>
         </div>
       </aside>
@@ -96,7 +131,9 @@ export function SalesShell({ children }: { children: ReactNode }) {
             <span className="text-foreground font-medium">{current?.label ?? "SalesTrack"}</span>
           </div>
           <div className="topbar-right">
-            <span className="desktop-only text-[11px] text-muted-foreground">24/11/2026</span>
+            <span className="desktop-only text-[11px] text-muted-foreground">
+              {displayName} · {displayRole}
+            </span>
             <div className="relative">
               <Button
                 variant="ghost"
@@ -123,77 +160,37 @@ export function SalesShell({ children }: { children: ReactNode }) {
                 </div>
               )}
             </div>
-            <select
-              className="text-[11px]"
-              aria-label="Vai trò giả lập"
-              value={s.role}
-              onChange={(e) => {
-                s.setRole(e.target.value === "manager" ? "manager" : "employee");
-                s.setEmployeeFilter("all");
-              }}
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => void auth.signOut()}
+              className="text-xs"
             >
-              <option value="manager">Quản lý · giả lập</option>
-              <option value="employee">Nhân viên · giả lập</option>
-            </select>
-            {auth.isAuthenticated ? (
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => void auth.signOut()}
-                className="text-xs"
-              >
-                <LogOut size={14} />
-                <span className="desktop-only">Đăng xuất</span>
-              </Button>
-            ) : (
-              <Link to="/auth">
-                <Button variant="outline" size="sm" className="text-xs">
-                  <LogIn size={14} />
-                  <span>Đăng nhập</span>
-                </Button>
-              </Link>
-            )}
-            {user && (
-              <span className="desktop-only">
-                <Avatar employee={user} />
-              </span>
-            )}
+              <LogOut size={14} />
+              <span className="desktop-only">Đăng xuất</span>
+            </Button>
+            <span className="desktop-only">
+              <Avatar employee={avatarEmployee} />
+            </span>
           </div>
         </header>
-        <div className="demo-banner">
-          <FlaskConical size={14} className="shrink-0" />
-          <span>
-            <strong>BẢN TRẢI NGHIỆM</strong>
-            <span className="mx-2">·</span>Dữ liệu hư cấu, vai trò giả lập. Thay đổi chỉ giữ trong
-            phiên, tải lại sẽ khôi phục dữ liệu mẫu.
-          </span>
-        </div>
         <main className="workspace">
-          {auth.isAuthenticated && !auth.loading && !auth.isActive && (
+          {!auth.isActive ? (
             <div role="alert" className="notice error mb-4 text-xs">
               Tài khoản của bạn chưa được kích hoạt hoặc chưa có hồ sơ nhân viên. Vui lòng liên hệ
               quản trị viên để cấp quyền truy cập.
             </div>
-          )}
-          {s.role === "employee" && (
-            <div className="notice flex items-center justify-between gap-3">
-              <span>Đang xem với vai trò nhân viên</span>
-              <select
-                aria-label="Tài khoản nhân viên giả lập"
-                value={s.identity}
-                onChange={(e) => s.setIdentity(e.target.value)}
-              >
-                {s.employees
-                  .filter((e) => e.active && e.role === "employee")
-                  .map((e) => (
-                    <option key={e.id} value={e.id}>
-                      {e.name}
-                    </option>
-                  ))}
-              </select>
+          ) : isForbidden ? (
+            <div role="alert" className="panel p-6 text-center max-w-lg mx-auto mt-10">
+              <ShieldCheck size={32} className="mx-auto text-destructive mb-3" />
+              <h1 className="text-base font-semibold text-foreground">Không có quyền truy cập</h1>
+              <p className="text-xs text-muted-foreground mt-2">
+                Vai trò hiện tại ({displayRole}) không được phép truy cập khu vực này.
+              </p>
             </div>
+          ) : (
+            children
           )}
-          {children}
           <footer className="footer-note">
             <span>© 2026 SalesTrack · Dữ liệu minh họa</span>
             <span>Đơn vị tiền tệ: triệu đồng</span>
@@ -201,7 +198,7 @@ export function SalesShell({ children }: { children: ReactNode }) {
         </main>
       </div>
       <nav className="bottom-nav">
-        {[nav[0], nav[1], nav[2], nav[5]].map(
+        {nav.slice(0, 4).map(
           (n) =>
             n && (
               <Link key={n.to} to={n.to}>
@@ -221,7 +218,7 @@ export function SalesShell({ children }: { children: ReactNode }) {
       </nav>
       {more && (
         <nav className="mobile-menu">
-          {[nav[3], nav[4], nav[6]].map(
+          {nav.slice(4).map(
             (n) =>
               n && (
                 <Link key={n.to} to={n.to} onClick={() => setMore(false)}>

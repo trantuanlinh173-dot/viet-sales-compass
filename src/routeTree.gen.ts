@@ -17,6 +17,7 @@ import { Route as HoatDongRouteImport } from './routes/hoat-dong'
 import { Route as KpiRouteImport } from './routes/kpi'
 import { Route as NhanVienRouteImport } from './routes/nhan-vien'
 import { Route as NhapLieuRouteImport } from './routes/nhap-lieu'
+import { Route as QuanTriRouteImport } from './routes/quan-tri'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 
 const IndexRoute = IndexRouteImport.update({
@@ -59,6 +60,11 @@ const NhapLieuRoute = NhapLieuRouteImport.update({
   path: '/nhap-lieu',
   getParentRoute: () => rootRouteImport,
 } as any)
+const QuanTriRoute = QuanTriRouteImport.update({
+  id: '/quan-tri',
+  path: '/quan-tri',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
@@ -74,6 +80,7 @@ export interface FileRoutesByFullPath {
   '/kpi': typeof KpiRoute
   '/nhan-vien': typeof NhanVienRoute
   '/nhap-lieu': typeof NhapLieuRoute
+  '/quan-tri': typeof QuanTriRoute
   '/reset-password': typeof ResetPasswordRoute
 }
 export interface FileRoutesByTo {
@@ -85,6 +92,7 @@ export interface FileRoutesByTo {
   '/kpi': typeof KpiRoute
   '/nhan-vien': typeof NhanVienRoute
   '/nhap-lieu': typeof NhapLieuRoute
+  '/quan-tri': typeof QuanTriRoute
   '/reset-password': typeof ResetPasswordRoute
 }
 export interface FileRoutesById {
@@ -97,6 +105,7 @@ export interface FileRoutesById {
   '/kpi': typeof KpiRoute
   '/nhan-vien': typeof NhanVienRoute
   '/nhap-lieu': typeof NhapLieuRoute
+  '/quan-tri': typeof QuanTriRoute
   '/reset-password': typeof ResetPasswordRoute
 }
 export interface FileRouteTypes {
@@ -110,6 +119,7 @@ export interface FileRouteTypes {
     | '/kpi'
     | '/nhan-vien'
     | '/nhap-lieu'
+    | '/quan-tri'
     | '/reset-password'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -121,6 +131,7 @@ export interface FileRouteTypes {
     | '/kpi'
     | '/nhan-vien'
     | '/nhap-lieu'
+    | '/quan-tri'
     | '/reset-password'
   id:
     | '__root__'
@@ -132,6 +143,7 @@ export interface FileRouteTypes {
     | '/kpi'
     | '/nhan-vien'
     | '/nhap-lieu'
+    | '/quan-tri'
     | '/reset-password'
   fileRoutesById: FileRoutesById
 }
@@ -144,6 +156,7 @@ export interface RootRouteChildren {
   KpiRoute: typeof KpiRoute
   NhanVienRoute: typeof NhanVienRoute
   NhapLieuRoute: typeof NhapLieuRoute
+  QuanTriRoute: typeof QuanTriRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
 }
 
@@ -205,6 +218,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NhapLieuRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/quan-tri': {
+      id: '/quan-tri'
+      path: '/quan-tri'
+      fullPath: '/quan-tri'
+      preLoaderRoute: typeof QuanTriRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/reset-password': {
       id: '/reset-password'
       path: '/reset-password'
@@ -224,6 +244,7 @@ const rootRouteChildren: RootRouteChildren = {
   KpiRoute: KpiRoute,
   NhanVienRoute: NhanVienRoute,
   NhapLieuRoute: NhapLieuRoute,
+  QuanTriRoute: QuanTriRoute,
   ResetPasswordRoute: ResetPasswordRoute,
 }
 export const routeTree = rootRouteImport
