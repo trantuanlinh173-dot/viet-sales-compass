@@ -12,3 +12,10 @@
 - [x] Phase 4: Vietnamese auth (/auth, /reset-password), protected routes, role-based navigation, and /quan-tri Admin foundation
 - [ ] Connect 6 modules to live Supabase tables
 - [ ] Vietnamese Admin Control Center (/quan-tri)
+
+# Phase 05A — Organization and user management
+- [x] Review both uploaded Phase 05A specifications (identical scope)
+- [x] Verify initial active administrator exists and signed-out login renders
+- [ ] Database guards, scoped profile reads and atomic employee/role saves (migration approval required)
+- [ ] Live employee, department and role administration with secure account provisioning
+- [ ] Security tests and desktop/mobile validation (signed-in checks require an available session)
