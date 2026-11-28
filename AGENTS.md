@@ -34,3 +34,4 @@ use the editor.
 - The first-phase prototype uses session-only React state and no backend or browser persistence; demo changes reset on refresh and no production data is collected.
 - Use file routes for each module and shared shell/provider in the root; navigation preserves demo state without duplicating layouts.
 - Resolve pipeline reports to the latest employee snapshot at or before the selected date, never an accumulated date range; forecasts must remain separate from achieved sales.
+- Keep unapproved SQL proposals in `docs/`, outside managed migrations, so review cannot accidentally apply database changes.
