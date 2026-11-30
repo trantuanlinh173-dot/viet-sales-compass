@@ -14,9 +14,11 @@
 - [ ] Vietnamese Admin Control Center (/quan-tri)
 
 # Phase 05A — Organization and user management
+- [x] Conditional approval preflight: found missing department delete/audit triggers and cross-department manager business access; existing writes, ownership/grants and trigger configuration reviewed
+- [ ] Approve minimal supplemental correction for department protection/audit and scoped business-data policies (blocked on user approval; approved 288-line SQL unchanged and not executed)
 - [x] Prepare corrected SQL and Vietnamese review notes; syntax checked, no SQL executed
-- [ ] Apply corrected SQL only after explicit approval
-- [ ] Verify department isolation, fail-closed authorization, controlled writes and concurrency protections (blocked on migration approval and fictional authenticated test accounts)
+- [ ] Apply approved 288-line SQL after conditional preflight corrections are approved and satisfied
+- [ ] Verify department isolation, fail-closed authorization, controlled writes and concurrency protections (blocked on failed preflight corrections and fictional authenticated test accounts)
 - [x] Review both uploaded Phase 05A specifications (identical scope)
 - [x] Verify initial active administrator exists and signed-out login renders
 - [ ] Database guards, scoped profile reads and atomic employee/role saves (migration approval required)
