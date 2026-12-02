@@ -14,14 +14,17 @@
 - [ ] Vietnamese Admin Control Center (/quan-tri)
 
 # Phase 05A — Organization and user management
+- [x] Final conditional approval recorded; both approved scripts preserved and exercised in isolated PostgreSQL, not live Supabase
+- [x] Final verification reproduced three blockers: authenticated TRUNCATE/TRIGGER privileges, unrestricted report transitions/reviewer identity, cross-department predicate RPC disclosure
+- [ ] Approve separate minimal correction for those three blockers (waiting for user review/approval; live execution paused)
 - [x] User requested supplemental SQL review only: separate draft prepared and syntax checked; no execution or UI implementation authorized by this reply
 - [x] Conditional approval preflight: found missing department delete/audit triggers and cross-department manager business access; existing writes, ownership/grants and trigger configuration reviewed
-- [ ] Approve minimal supplemental correction for department protection/audit and scoped business-data policies (blocked on user approval; approved 288-line SQL unchanged and not executed)
+- [x] Supplemental correction approved conditionally for test environment; final verification found further blockers
 - [x] Prepare corrected SQL and Vietnamese review notes; syntax checked, no SQL executed
-- [ ] Apply approved 288-line SQL after conditional preflight corrections are approved and satisfied
-- [ ] Verify department isolation, fail-closed authorization, controlled writes and concurrency protections (blocked on failed preflight corrections and fictional authenticated test accounts)
+- [ ] Apply both approved SQL scripts after final verification blockers are corrected and approved
+- [ ] Verify live department isolation, fail-closed authorization, controlled writes and concurrency protections (blocked on final verification corrections and fictional authenticated test accounts)
 - [x] Review both uploaded Phase 05A specifications (identical scope)
 - [x] Verify initial active administrator exists and signed-out login renders
-- [ ] Database guards, scoped profile reads and atomic employee/role saves (migration approval required)
+- [ ] Database guards, scoped profile reads and atomic employee/role saves (conditional approval held on final verification blockers)
 - [ ] Live employee, department and role administration with secure account provisioning
 - [ ] Security tests and desktop/mobile validation (signed-in checks require an available session)
