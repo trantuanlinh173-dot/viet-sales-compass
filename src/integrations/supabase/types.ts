@@ -20,21 +20,22 @@ export type Database = {
           key: string
           updated_at: string
           updated_by: string | null
-          value: Json
+          value: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           description?: string | null
           key: string
           updated_at?: string
           updated_by?: string | null
-          value: Json
+          value: NonNullable<Json>
         }
         Update: {
           description?: string | null
           key?: string
           updated_at?: string
           updated_by?: string | null
-          value?: Json
+          value?: NonNullable<Json>
         }
         Relationships: [
           {
@@ -58,6 +59,7 @@ export type Database = {
           record_id: string | null
           table_name: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_id?: string | null
@@ -95,6 +97,7 @@ export type Database = {
           updated_by: string | null
           value: number
         }
+        ComputedFields: never
         Insert: {
           correction_reason?: string | null
           created_at?: string
@@ -163,6 +166,7 @@ export type Database = {
           updated_by: string | null
           value: number
         }
+        ComputedFields: never
         Insert: {
           correction_reason?: string | null
           created_at?: string
@@ -231,6 +235,7 @@ export type Database = {
           submitted_at: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           correction_reason?: string | null
           created_at?: string
@@ -281,6 +286,7 @@ export type Database = {
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -314,6 +320,7 @@ export type Database = {
           template_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           assignment_scope: string
           created_at?: string
@@ -383,6 +390,7 @@ export type Database = {
           updated_at: string
           weight_percent: number
         }
+        ComputedFields: never
         Insert: {
           achievement_cap_percent?: number | null
           created_at?: string
@@ -433,6 +441,7 @@ export type Database = {
           updated_at: string
           zero_target_policy: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -485,6 +494,7 @@ export type Database = {
           updated_by: string | null
           weight_percent: number
         }
+        ComputedFields: never
         Insert: {
           achievement_cap_percent?: number | null
           created_at?: string
@@ -567,6 +577,7 @@ export type Database = {
           value_type: Database["public"]["Enums"]["metric_value_type"]
           version: number
         }
+        ComputedFields: never
         Insert: {
           aggregation_method?: Database["public"]["Enums"]["metric_aggregation"]
           allow_negative?: boolean
@@ -637,6 +648,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -708,6 +720,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -793,6 +806,7 @@ export type Database = {
           probability_percent: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -829,6 +843,7 @@ export type Database = {
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -863,6 +878,7 @@ export type Database = {
           job_title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_color?: number
           created_at?: string
@@ -912,6 +928,7 @@ export type Database = {
           unlocked_by: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -968,6 +985,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           campaign_name?: string | null
           created_at?: string
@@ -1034,6 +1052,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
