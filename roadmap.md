@@ -14,6 +14,7 @@
 - [ ] Vietnamese Admin Control Center (/quan-tri)
 
 # Phase 05A — Organization and user management
+- [x] User requested supplemental SQL review only: separate draft prepared and syntax checked; no execution or UI implementation authorized by this reply
 - [x] Conditional approval preflight: found missing department delete/audit triggers and cross-department manager business access; existing writes, ownership/grants and trigger configuration reviewed
 - [ ] Approve minimal supplemental correction for department protection/audit and scoped business-data policies (blocked on user approval; approved 288-line SQL unchanged and not executed)
 - [x] Prepare corrected SQL and Vietnamese review notes; syntax checked, no SQL executed
