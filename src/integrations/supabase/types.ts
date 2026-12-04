@@ -1076,6 +1076,14 @@ export type Database = {
         Args: { _template_id: string }
         Returns: undefined
       }
+      admin_save_employee: {
+        Args: {
+          _employee_id: string
+          _profile: Json
+          _roles: Database["public"]["Enums"]["app_role"][]
+        }
+        Returns: string
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -1085,6 +1093,10 @@ export type Database = {
       }
       is_active_user: { Args: { _user_id: string }; Returns: boolean }
       is_period_locked: { Args: { _date: string }; Returns: boolean }
+      manager_can_read_profile: {
+        Args: { _profile_id: string }
+        Returns: boolean
+      }
       save_pipeline_snapshot: {
         Args: { _employee_id: string; _items: Json; _snapshot_date: string }
         Returns: number
