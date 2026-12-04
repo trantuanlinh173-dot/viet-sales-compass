@@ -80,6 +80,9 @@ BEGIN
   IF v_caller_id IS NULL THEN
     RAISE EXCEPTION 'AUTH_CONTEXT_REQUIRED';
   END IF;
+  IF public.is_active_user(v_caller_id) IS NOT TRUE THEN
+    RAISE EXCEPTION 'INACTIVE_USER_FORBIDDEN';
+  END IF;
 
   v_is_admin := public.has_role(v_caller_id, 'admin') IS TRUE;
   v_is_manager := public.manager_can_read_profile(NEW.employee_id) IS TRUE;
@@ -98,7 +101,7 @@ BEGIN
         RAISE EXCEPTION 'SUBMITTED_AT_FORBIDDEN_FOR_DRAFT';
       END IF;
     ELSE
-      NEW.submitted_at := COALESCE(NEW.submitted_at, pg_catalog.now());
+      NEW.submitted_at := pg_catalog.now();
     END IF;
     RETURN NEW;
   END IF;
@@ -124,7 +127,7 @@ BEGIN
     IF NEW.reviewed_by IS NOT NULL OR NEW.reviewed_at IS NOT NULL THEN
       RAISE EXCEPTION 'REVIEW_METADATA_FORBIDDEN_ON_SUBMIT';
     END IF;
-    NEW.submitted_at := COALESCE(NEW.submitted_at, pg_catalog.now());
+    NEW.submitted_at := pg_catalog.now();
 
   ELSIF OLD.status = 'submitted' AND NEW.status = 'submitted' THEN
     IF NOT (v_is_owner OR v_is_admin) THEN
@@ -149,7 +152,7 @@ BEGIN
     IF COALESCE(pg_catalog.btrim(NEW.correction_reason), '') = '' THEN
       RAISE EXCEPTION 'RETURN_REASON_REQUIRED';
     END IF;
-    NEW.reviewed_at := COALESCE(NEW.reviewed_at, pg_catalog.now());
+    NEW.reviewed_at := pg_catalog.now();
     NEW.submitted_at := OLD.submitted_at;
 
   ELSIF OLD.status = 'returned' AND NEW.status = 'submitted' THEN
@@ -172,7 +175,7 @@ BEGIN
     IF COALESCE(pg_catalog.btrim(NEW.correction_reason), '') = '' THEN
       RAISE EXCEPTION 'RETURN_REASON_REQUIRED';
     END IF;
-    NEW.reviewed_at := COALESCE(NEW.reviewed_at, pg_catalog.now());
+    NEW.reviewed_at := pg_catalog.now();
     NEW.submitted_at := OLD.submitted_at;
 
   ELSE
