@@ -16,7 +16,8 @@
 # Phase 05A — Organization and user management
 - [x] Final conditional approval recorded; both approved scripts preserved and exercised in isolated PostgreSQL, not live Supabase
 - [x] Final verification reproduced three blockers: authenticated TRUNCATE/TRIGGER privileges, unrestricted report transitions/reviewer identity, cross-department predicate RPC disclosure
-- [ ] Approve separate minimal correction for those three blockers (waiting for user review/approval; live execution paused)
+- [x] Drafted separate minimal correction SQL (`docs/phase05a-security-corrections.sql`) and verified all 3 scripts together in isolated PostgreSQL; original 288-line and supplement scripts unchanged
+- [ ] Approve `docs/phase05a-security-corrections.sql` before executing the 3-script sequence against live Supabase (waiting for user approval)
 - [x] User requested supplemental SQL review only: separate draft prepared and syntax checked; no execution or UI implementation authorized by this reply
 - [x] Conditional approval preflight: found missing department delete/audit triggers and cross-department manager business access; existing writes, ownership/grants and trigger configuration reviewed
 - [x] Supplemental correction approved conditionally for test environment; final verification found further blockers
