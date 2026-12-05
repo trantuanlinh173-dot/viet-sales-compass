@@ -1,21 +1,62 @@
+import { useCallback, useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { ShieldCheck, Users, Sliders, CalendarClock, FileClock } from "lucide-react";
+import { useServerFn } from "@tanstack/react-start";
+import { ShieldCheck, Users, Building2, LayoutDashboard, RefreshCw } from "lucide-react";
+import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
 import { useAuth } from "@/features/salestrack/auth";
 import { PageHeading, pageHead } from "@/features/salestrack/common";
+import {
+  fetchAdminOrganization,
+  type AdminDepartment,
+  type AdminEmployee,
+} from "@/features/salestrack/admin-api";
+import { adminListAuthEmails } from "@/features/salestrack/admin.functions";
+import { AdminDashboardView } from "@/features/salestrack/admin-dashboard";
+import { AdminEmployeesView } from "@/features/salestrack/admin-employees";
+import { AdminDepartmentsView } from "@/features/salestrack/admin-departments";
 
 export const Route = createFileRoute("/quan-tri")({
   head: () =>
     pageHead(
       "Quản trị hệ thống",
-      "Trung tâm quản trị cấu hình chỉ tiêu, phân quyền, mẫu KPI và nhật ký kiểm toán SalesTrack.",
+      "Trung tâm quản trị nhân sự, phòng ban, phân quyền vai trò và cấp tài khoản SalesTrack.",
     ),
-  component: AdminFoundationPage,
+  component: AdminControlCenterPage,
 });
 
-function AdminFoundationPage() {
-  const auth = useAuth();
+type AdminTab = "dashboard" | "employees" | "departments";
 
-  if (!auth.hasRole("admin")) {
+function AdminControlCenterPage() {
+  const auth = useAuth();
+  const listEmailsFn = useServerFn(adminListAuthEmails);
+  const [tab, setTab] = useState<AdminTab>("dashboard");
+  const [departments, setDepartments] = useState<AdminDepartment[]>([]);
+  const [employees, setEmployees] = useState<AdminEmployee[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  const isAdmin = auth.hasRole("admin");
+
+  const loadData = useCallback(async () => {
+    if (!isAdmin) return;
+    setLoading(true);
+    try {
+      const emails = await listEmailsFn().catch(() => ({}) as Record<string, string>);
+      const org = await fetchAdminOrganization(emails);
+      setDepartments(org.departments);
+      setEmployees(org.employees);
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Không thể tải dữ liệu quản trị.");
+    } finally {
+      setLoading(false);
+    }
+  }, [isAdmin, listEmailsFn]);
+
+  useEffect(() => {
+    void loadData();
+  }, [loadData]);
+
+  if (!isAdmin) {
     return (
       <div className="panel p-6 text-center max-w-lg mx-auto mt-10">
         <ShieldCheck size={32} className="mx-auto text-destructive mb-3" />
@@ -27,30 +68,61 @@ function AdminFoundationPage() {
     );
   }
 
-  const modules = [
-    { icon: Users, title: "Phòng ban & Nhân sự", desc: "Quản lý phòng ban, hồ sơ nhân viên và phân quyền vai trò." },
-    { icon: Sliders, title: "Chỉ tiêu động & Mẫu KPI", desc: "Cấu hình phiên bản chỉ tiêu, chế độ nhập liệu và trọng số KPI 100%." },
-    { icon: CalendarClock, title: "Kỳ báo cáo & Chỉ tiêu", desc: "Giao chỉ tiêu đa kỳ và khóa/mở khóa kỳ báo cáo tháng." },
-    { icon: FileClock, title: "Nhật ký kiểm toán", desc: "Tra cứu lịch sử thay đổi dữ liệu và cấu hình bất biến." },
+  const tabs: Array<{ id: AdminTab; label: string; icon: typeof LayoutDashboard }> = [
+    { id: "dashboard", label: "Tổng quan", icon: LayoutDashboard },
+    { id: "employees", label: `Nhân sự & Vai trò (${employees.length})`, icon: Users },
+    { id: "departments", label: `Phòng ban (${departments.length})`, icon: Building2 },
   ];
 
   return (
     <>
       <PageHeading
         title="Trung tâm quản trị hệ thống"
-        subtitle="Nền tảng phân quyền Admin đã sẵn sàng · Các phân hệ cấu hình sẽ được kích hoạt ở giai đoạn tiếp theo"
-      />
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        {modules.map((m) => (
-          <section key={m.title} className="panel p-5">
-            <div className="flex items-center gap-3 mb-2">
-              <m.icon size={18} className="text-primary shrink-0" />
-              <h2 className="text-sm font-semibold text-foreground">{m.title}</h2>
-            </div>
-            <p className="text-xs text-muted-foreground">{m.desc}</p>
-          </section>
+        subtitle="Quản lý nhân sự, phòng ban, phân quyền vai trò và cấp tài khoản trực tiếp trên cơ sở dữ liệu"
+      >
+        <Button variant="outline" size="sm" onClick={() => void loadData()} disabled={loading}>
+          <RefreshCw size={14} className={loading ? "animate-spin" : ""} /> Làm mới
+        </Button>
+      </PageHeading>
+
+      <div className="flex flex-wrap gap-2 mb-4" role="tablist" aria-label="Phân hệ quản trị">
+        {tabs.map((t) => (
+          <Button
+            key={t.id}
+            role="tab"
+            aria-selected={tab === t.id}
+            variant={tab === t.id ? "default" : "outline"}
+            size="sm"
+            onClick={() => setTab(t.id)}
+          >
+            <t.icon size={15} /> {t.label}
+          </Button>
         ))}
       </div>
+
+      {loading && employees.length === 0 ? (
+        <div className="panel p-8 text-center text-xs text-muted-foreground">
+          Đang tải dữ liệu tổ chức từ hệ thống...
+        </div>
+      ) : tab === "dashboard" ? (
+        <AdminDashboardView
+          employees={employees}
+          departments={departments}
+          onSwitchTab={(next) => setTab(next)}
+        />
+      ) : tab === "employees" ? (
+        <AdminEmployeesView
+          employees={employees}
+          departments={departments}
+          onRefresh={loadData}
+        />
+      ) : (
+        <AdminDepartmentsView
+          departments={departments}
+          employees={employees}
+          onRefresh={loadData}
+        />
+      )}
     </>
   );
 }
