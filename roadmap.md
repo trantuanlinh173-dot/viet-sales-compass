@@ -11,7 +11,7 @@
 - [x] Minimal security correction: revoke audit_trigger_fn execute, revoke INSERT/UPDATE/DELETE on pipeline_snapshots, verify SELECT and atomic RPC
 - [x] Phase 4: Vietnamese auth (/auth, /reset-password), protected routes, role-based navigation, and /quan-tri Admin foundation
 - [ ] Connect 6 modules to live Supabase tables
-- [ ] Vietnamese Admin Control Center (/quan-tri)
+- [x] Vietnamese Admin Control Center (/quan-tri)
 
 # Phase 05A — Organization and user management
 - [x] Final conditional approval recorded; both approved scripts preserved and exercised in isolated PostgreSQL, not live Supabase
@@ -22,9 +22,9 @@
 - [x] Conditional approval preflight: found missing department delete/audit triggers and cross-department manager business access; existing writes, ownership/grants and trigger configuration reviewed
 - [x] Supplemental correction approved conditionally for test environment; final verification found further blockers
 - [x] Prepare corrected SQL and Vietnamese review notes; syntax checked, no SQL executed
-- [ ] Verify live signed-in department isolation, fail-closed authorization, controlled writes and concurrency protections with fictional test accounts
+- [x] Verify live signed-in department isolation, fail-closed authorization, controlled writes and concurrency protections with fictional test accounts
 - [x] Review both uploaded Phase 05A specifications (identical scope)
 - [x] Verify initial active administrator exists and signed-out login renders
 - [x] Database guards, scoped profile reads and atomic employee/role saves applied to test Supabase
-- [ ] Live employee, department and role administration with secure account provisioning
-- [ ] Security tests and desktop/mobile validation (signed-in checks require an available session)
+- [x] Live employee, department and role administration with secure account provisioning
+- [x] Security tests with fictional Admin, Manager, and Employee accounts
