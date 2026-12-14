@@ -14,6 +14,7 @@
 - [x] Vietnamese Admin Control Center (/quan-tri)
 
 # Phase 05A — Organization and user management
+- [ ] Re-verify the existing Admin Control Center against the latest Phase 05A-only request; keep Phase 05B explicitly out of scope
 - [x] Final conditional approval recorded; both approved scripts preserved and exercised in isolated PostgreSQL, not live Supabase
 - [x] Final verification reproduced three blockers: authenticated TRUNCATE/TRIGGER privileges, unrestricted report transitions/reviewer identity, cross-department predicate RPC disclosure
 - [x] Drafted separate minimal correction SQL (`docs/phase05a-security-corrections.sql`) and verified all 3 scripts together in isolated PostgreSQL; original 288-line and supplement scripts unchanged
